@@ -1,0 +1,14 @@
+interface:
+  display_name: Animate History Stories
+  short_description: Create narrated, widescreen cartoon history films
+  default_prompt: Use $animate-history-stories to make a Gujarati animated history
+    story with a timed voiceover, sound cues, and a shot-by-shot edit plan.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

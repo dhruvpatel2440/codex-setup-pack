@@ -1,0 +1,14 @@
+interface:
+  display_name: Classic Romance Reels
+  short_description: Make song-driven classic romantic animations
+  default_prompt: Use $create-classic-romance-reels with my song to create an original
+    30-second animated romantic Reel.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,11 @@
+# Production workflow
+1. `ffprobe -v error -show_streams -show_format input.mp4` to establish media facts. `ffmpeg -i input.mp4 -vn -ac 1 -ar 16000 timing.wav` for local analysis if audio exists. Use an available local transcription/alignment tool or supplied timed text; manually check difficult song vocals. Delete temporary audio when no longer needed.
+2. Pick phrase boundaries and beat accents. Build a timeline with no accidental gaps/overlaps. Quantize boundaries consistently to frame indices. Do not force every phrase to equal length.
+3. Storyboard each scene with subject, action, expression, text placement and motion. Use original reusable SVG assets, and separate eyes/mouth/limbs for articulation. Plan an opening hook and satisfying final beat; omit promotional end card unless requested.
+4. Remotion: register a Composition with width/height/fps and durationInFrames = round(duration*fps). Map scenes to Sequence components using rounded start/end frames. Use useCurrentFrame, interpolate with clamped ranges, spring, and deterministic seed-based particles. For handwriting use SVG stroke-dasharray/dashoffset or word-by-word reveal; don't rely on CSS animation driven by wall time. Composite the paper grain behind typography.
+5. Example render command (adapt entry point and composition ID): `npx remotion render src/index.ts LyricReel out/reel.mp4 --codec=h264`. Ensure dependencies are installed and a supported browser is available. If necessary strip audio: `ffmpeg -i out/reel.mp4 -map 0:v:0 -c:v copy -an out/reel-muted.mp4`.
+6. QA: `python scripts/validate_timeline.py timeline.json`; inspect `ffprobe -v error -show_streams -show_format out/reel.mp4`. Generate review sheet using `ffmpeg -i out/reel.mp4 -vf 'fps=2,scale=180:-1,tile=5x4' -vsync vfr review-%03d.jpg`. Check consecutive frames for genuine motion and compare scene changes to audio timing. Review full playback if available.
+7. Deliver final video plus sources and timeline; include only actual checks performed. Avoid claiming virality, exact stylistic duplication or perfect lyric sync without evidence.
+
+## Timeline format
+See `example-timeline.json` for an original, fictional six-second example. It is not a transcription of the source. Scene text may be empty for non-lyrical scenes. The validator checks structure and continuity, not artistic quality or audio sync.

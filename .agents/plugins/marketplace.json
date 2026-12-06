@@ -1,0 +1,17 @@
+{
+  "name": "dhruv-codex-setup",
+  "plugins": [
+    {
+      "name": "dhruv-creative-skills",
+      "source": {
+        "source": "local",
+        "path": "./plugins/dhruv-creative-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dhruv-creative-skills",
+  "version": "1.1.0",
+  "description": "Dhruv’s workflows for animated history stories, classic-romance reels, and aesthetic lyric reels."
+}
